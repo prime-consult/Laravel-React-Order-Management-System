@@ -20,7 +20,7 @@ const TheContact = () => {
         </h3>
         <div className="flex flex-col lg:flex-row justify-between space-y-4">
           <p className="text-gray-500 leading-loose lg:w-1/2">
-              Stay connected with the latest in technology, exclusive offers, and insider tips by subscribing to the Future Shop newsletter!
+              Stay connected with the latest in technology, exclusive offers, and insider tips by subscribing to the OrderHub newsletter!
           </p>
           <div className="">
             <form>

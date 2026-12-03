@@ -28,7 +28,7 @@ class AuthController extends Controller
         $user = new User();
         $user->name = $fields['name'];
         $user->email = $fields['email'];
-        $user->role = $fields['role'] ?? 'user';
+        $user->role = 'user';
         $user->password = bcrypt($fields['password']);
         $user->save();
 

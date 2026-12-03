@@ -3,13 +3,14 @@ import axios from 'axios';
 import { productsActions } from '../products-slice';
 import { uiActions } from '../ui-slice';
 import api from '../../utils/api';
+import { API_URL } from '../../utils/constants';
 
 
 export const getProducts = () => {
     return async dispatch => {
         dispatch(uiActions.productsLoading());
         const fetchData = async () => {
-            const response = await axios.get('http://localhost:8000/api/products');
+            const response = await axios.get(`${API_URL}/api/products`);
 
             const data = await response.data;
             return data;
@@ -32,7 +33,7 @@ export const getProductDetails = (id) => {
     return async dispatch => {
         dispatch(uiActions.pDetailLoading());
         const fetchData = async () => {
-            const response = await axios.get(`http://localhost:8000/api/products/${id}`);
+            const response = await axios.get(`${API_URL}/api/products/${id}`);
 
             const data = await response.data;
             return data;
@@ -56,7 +57,7 @@ export const addProduct = ({ product, token }) => {
         await api.get('/sanctum/csrf-cookie');
         
         const postData = async () => {
-            const response = await axios.post('http://localhost:8000/api/products', product, {
+            const response = await axios.post(`${API_URL}/api/products`, product, {
                     headers: {
                         'Content-Type': 'multipart/form-data',
                         Authorization: 'Bearer ' + token,
@@ -108,6 +109,22 @@ export const updateProduct = ({ product, id, token }) => {
             console.log(error);
         }
 
+    };
+};
+
+
+export const deleteProduct = ({ id, token }) => {
+    return async dispatch => {
+        await api.get('/sanctum/csrf-cookie');
+
+        try {
+            await api.delete(`/api/products/${id}`, {
+                headers: { Authorization: 'Bearer ' + token },
+            });
+            dispatch(getProducts());
+        } catch (error) {
+            console.log(error);
+        }
     };
 };
 

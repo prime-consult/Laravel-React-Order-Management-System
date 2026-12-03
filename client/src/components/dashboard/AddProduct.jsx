@@ -110,7 +110,7 @@ const AddProduct = () => {
           <IoMdAddCircle />
         </span>
         <h2 className="uppercase text-4xl tracking-widest font-semibold">
-          Add Order
+          Add Product
         </h2>
       </div>
       <div className="flex m-4 p-8 bg-white shadow-lg">

@@ -1,6 +1,8 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { Outlet } from 'react-router-dom';
 import { useLocation } from 'react-router-dom';
+import { useDispatch } from 'react-redux';
+import { getProducts } from '../../store/actions/products-actions';
 
 import DashboardNavbar from '../../components/dashboard/DashboardNavbar';
 import TheSidebar from '../../components/dashboard/TheSidebar';
@@ -9,7 +11,12 @@ import DashboardContent from '../../components/dashboard/DashboardContent';
 
 const Dashboard = () => {
     const { pathname } = useLocation();
-    
+    const dispatch = useDispatch();
+
+    useEffect(() => {
+        dispatch(getProducts());
+    }, [dispatch]);
+
     return (
         <div className='w-full flex'>
             <div className='w-[300px] h-screen top-0 left-0 sticky bg-gradient-to-tr from-green-200 to-primary'>

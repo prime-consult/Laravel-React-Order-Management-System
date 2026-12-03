@@ -22,9 +22,10 @@ const TheSidebar = () => {
             <div className='mb-12 mt-8 flex flex-col justify-center items-center'>
                 <span className='block text-6xl text-white'><AiFillDashboard /></span>
                 <h1 className='uppercase text-3xl tracking-wider font-extrabold text-center'>
-                    <span className='text-primary'>Future</span>
-                    <span className='text-secondary-200'>Shop</span>
+                    <span className='text-primary'>Order</span>
+                    <span className='text-secondary-200'>Hub</span>
                 </h1>
+                <p className="text-white text-xs mt-1 opacity-80">by PrimeConsult</p>
             </div>
             <div className='flex flex-col text-gray-200 font-semibold tracking-wider text-lg space-y-3'>
                 <Link to='/admin/dashboard' className='border-b-2 pb-3 border-gray-500'>
@@ -33,15 +34,19 @@ const TheSidebar = () => {
                 </Link>
                 <Link to='/admin/dashboard/products' className='border-b-2 pb-3 border-gray-500'>
                     <span className='inline-flex mr-3 text-primary'><MdViewList /> </span>
-                    List Orders
+                    Products
                 </Link>
                 <Link to='/admin/dashboard/addproduct' className='border-b-2 pb-3 border-gray-500'>
                     <span className='inline-flex mr-3 text-primary'><MdAddCircle /> </span>
-                    Add Order
+                    Add Product
                 </Link>
                 <Link to='/admin/dashboard/updateproducts' className='border-b-2 pb-3 border-gray-500'>
                     <span className='inline-flex mr-3 text-primary'><MdUpdate /> </span>
-                    Update Order
+                    Update Products
+                </Link>
+                <Link to='/admin/dashboard/orders' className='border-b-2 pb-3 border-gray-500'>
+                    <span className='inline-flex mr-3 text-primary'><MdViewList /> </span>
+                    Orders
                 </Link>
             </div>
             <div className='mt-auto mb-8'>
@@ -50,11 +55,6 @@ const TheSidebar = () => {
                         logout
                     </button>
             </div>
-            {/* <ul>
-                <li>
-                    <Link to='/admin/dashboard/main'>Test</Link>
-                </li>
-            </ul> */}
         </div>
     );
 };

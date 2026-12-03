@@ -1,6 +1,7 @@
 import React from "react";
 import { Link } from "react-router-dom";
 import { formatPrice } from "../../utils/helpers";
+import { PLACEHOLDER_IMAGE } from "../../utils/constants";
 import { HiChevronDoubleRight } from 'react-icons/hi';
 
 
@@ -14,7 +15,7 @@ const ListView = ({ products }) => {
           <div key={id} className="flex mb-8">
             <img
               className="w-[300px] h-[200px] object-contain mb-4 rounded"
-              src={thumbnail}
+              src={thumbnail || PLACEHOLDER_IMAGE}
               alt={name}
             />
             <div className="flex flex-col">

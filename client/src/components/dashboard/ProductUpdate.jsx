@@ -252,7 +252,7 @@ const ProductUpdate = () => {
               type="submit"
               className="px-4 py-2 block my-12 ml-auto font-bold uppercase text-secondary-100 border border-secondary-100 hover:text-white hover:bg-secondary-100 rounded-md"
             >
-              Update Order
+              Update Product
             </button>
             }
           </form>

@@ -2,6 +2,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { FaSearch } from 'react-icons/fa';
 import { formatPrice } from '../../utils/helpers';
+import { PLACEHOLDER_IMAGE } from '../../utils/constants';
 
 
 const GridView = ({ products }) => {
@@ -18,7 +19,7 @@ const GridView = ({ products }) => {
                                     <FaSearch />
                                 </span>
                             </Link>
-                            <img className='w-full h-[175px] block object-contain rounded' src={thumbnail} alt={name} />
+                            <img className='w-full h-[175px] block object-contain rounded' src={thumbnail || PLACEHOLDER_IMAGE} alt={name} />
                         </div>
                         <footer className='flex mt-4 justify-between items-center'>
                             <h4 className='mb-0 font-normal'>{name}</h4>

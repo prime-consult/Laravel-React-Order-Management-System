@@ -20,6 +20,8 @@ import TheProducts from "./components/dashboard/TheProducts";
 import AddProduct from "./components/dashboard/AddProduct";
 import UpdateProducts from "./components/dashboard/UpdateProducts";
 import ProductUpdate from "./components/dashboard/ProductUpdate";
+import AdminOrders from "./components/dashboard/AdminOrders";
+import Orders from "./pages/Orders";
 
 import LoginRedirect from "./components/auth/LoginRedirect";
 import RegisterRedirect from "./components/auth/RegisterRedirect";
@@ -53,6 +55,7 @@ const App = () => {
             <Route path="/about" element={<About />} />
             <Route path="/cart" element={<Cart />} />
             <Route path="/checkout" element={<Checkout />} />
+            <Route path="/orders" element={<Orders />} />
             <Route path="/products" element={<Products />} />
             <Route path="/products/:productId" element={<ProductDetail />} />
           </Route>
@@ -73,6 +76,7 @@ const App = () => {
                 <Route index element={<UpdateProducts />} />
                 <Route path=":productId" element={<ProductUpdate />} />
               </Route>
+              <Route path="orders" element={<AdminOrders />} />
             </Route>
           </Route>
 

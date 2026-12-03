@@ -1,0 +1,33 @@
+# Dependencies
+node_modules/
+vendor/
+
+# Environment
+.env
+.env.local
+.env.*.local
+
+# Build / cache
+client/build/
+server/bootstrap/cache/*.php
+server/storage/*.key
+server/storage/logs/*
+server/storage/framework/cache/*
+server/storage/framework/sessions/*
+server/storage/framework/views/*
+!server/storage/logs/.gitignore
+!server/storage/framework/cache/.gitignore
+!server/storage/framework/sessions/.gitignore
+!server/storage/framework/views/.gitignore
+
+# IDE / OS
+.idea/
+.vscode/
+*.swp
+.DS_Store
+Thumbs.db
+
+# Misc
+*.log
+npm-debug.log*
+.phpunit.result.cache

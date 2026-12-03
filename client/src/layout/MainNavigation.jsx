@@ -14,6 +14,7 @@ const MainNavigation = () => {
   const [showNav, setShowNav] = useState(false);
   const dispatch = useDispatch();
   const isAuthenticated = useSelector((state) => state.auth.isAuthenticated);
+  const isAdmin = useSelector((state) => state.auth.isAdmin);
   const token = useSelector((state) => state.auth.token);
 
   const navHandler = () => {
@@ -112,8 +113,8 @@ const MainNavigation = () => {
             >
               <NavLink to="/">
                 <h1 className="text-3xl font-bold ml-2 select-none">
-                  <span className="text-primary">Future</span>
-                  <span className="text-secondary-200">Shop.</span>
+                  <span className="text-primary">Order</span>
+                  <span className="text-secondary-200">Hub</span>
                 </h1>
               </NavLink>
             </motion.div>
@@ -137,8 +138,18 @@ const MainNavigation = () => {
                 className="ml-2 p-2 lg:text-lg font-semibold"
                 to="/products"
               >
-                Orders
+                Products
               </NavLink>
+            </li>
+            <li>
+              {isAuthenticated && !isAdmin && (
+                <NavLink
+                  className="ml-2 p-2 lg:text-lg font-semibold"
+                  to="/orders"
+                >
+                  My Orders
+                </NavLink>
+              )}
             </li>
             <li>
               {isAuthenticated && (
@@ -203,8 +214,15 @@ const MainNavigation = () => {
         </li>
         <li className="border-b-2 border-zinc-300 w-full mt-4 text-lg font-semibold text-gray-600">
           <NavLink to="/products" onClick={navHandler}>
-            Orders
+            Products
           </NavLink>
+        </li>
+        <li className="border-b-2 border-zinc-300 w-full mt-4 text-lg font-semibold text-gray-600">
+          {isAuthenticated && !isAdmin && (
+            <NavLink to="/orders" onClick={navHandler}>
+              My Orders
+            </NavLink>
+          )}
         </li>
         <li className="border-b-2 border-zinc-300 w-full mt-4 text-lg font-semibold text-gray-600">
           {isAuthenticated && (

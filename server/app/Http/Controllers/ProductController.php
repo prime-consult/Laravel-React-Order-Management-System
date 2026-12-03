@@ -24,7 +24,7 @@ class ProductController extends Controller
     {
         // get all products
         $products = Product::select('products.*', 'thumbnails.thumbnail')
-            ->join('thumbnails', 'products.id', '=', 'thumbnails.product_id')
+            ->leftJoin('thumbnails', 'products.id', '=', 'thumbnails.product_id')
             ->get();
 
         return response()->json($products);
