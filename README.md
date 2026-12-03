@@ -37,6 +37,13 @@
 - MySQL (e.g. via XAMPP)
 - Node.js 16+ and npm
 
+## Clone
+
+```bash
+git clone https://github.com/prime-consult/Laravel-React-Order-Management-System.git
+cd Laravel-React-Order-Management-System
+```
+
 ## Setup
 
 ### 1. Backend (`server/`)
